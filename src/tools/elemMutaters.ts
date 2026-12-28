@@ -105,9 +105,7 @@ const mutaters/* : ReadonlyArray<
       ) {
 
         if (
-          !(
-            typeof oldStyle === "object"
-          )
+          typeof oldStyle !== "object"
         ) {
 
           elemStyle["cssText"] = "";

@@ -392,7 +392,7 @@ function getRangeOfUnmatchingItms<Itm>(
       itms1[startMatchesLength]
     )
   ) {
-    startMatchesLength++
+    startMatchesLength++;
   };
 
   const lesserNonStartLength = (
@@ -425,7 +425,7 @@ function getRangeOfUnmatchingItms<Itm>(
       ]
     )
   ) {
-    endMatchesLength++
+    endMatchesLength++;
   };
 
   const beforeFirstUnmatchingIdx = (
