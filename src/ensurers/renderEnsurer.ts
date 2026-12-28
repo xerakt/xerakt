@@ -423,6 +423,8 @@ function reeffect<
           result
         )
       );
+
+      //delete effectObj.effect for allowing garbage collection?
     };
   };
 
@@ -711,6 +713,30 @@ function useObj() {
 };
 
 
+
+//todo?: reverse 2nd and 3rd arg, and make the 3rd arg optional:
+/* 
+function useStore<
+  StoreType,
+  ActionType,
+  InitialType,
+>(
+  derive: DeriveStore<
+    StoreType,
+    ActionType
+  >,
+  getInitialStore: (
+    initialValue: InitialType,
+  ) => StoreType,
+  initialValue?: InitialType,
+): readonly [
+  store: StoreType,
+  dispatch: (
+    ...actions: ReadonlyArray<
+      ActionType
+    >
+  ) => void,
+]; */
 
 
 function useStore<
@@ -1848,6 +1874,8 @@ function callCleanup<
   > | void,
 ) {
 
+  //todo?: throw an error if not a function and not undefined?
+
   if (typeof cleanup === "function") {
 
     return cleanup(
@@ -1875,6 +1903,8 @@ function callResultCleanup<
     ResultType
   > | void,
 ) {
+
+  //todo?: throw an error if not a function and not undefined?
 
   if (typeof cleanup === "function") {
 
@@ -1949,6 +1979,7 @@ function _useDeps<
   const obj: {
     deps: DepsType,
     value: ValueType,
+    //todo?: isInited
   } = useObj() as any;
 
   if (
@@ -2041,7 +2072,7 @@ function usePlug<
   } = useObj() as any;
 
   if (
-    !obj.deps
+    !obj.deps //todo?: change to !obj.callback
   ) {
 
     obj.plug = function(
@@ -2056,8 +2087,10 @@ function usePlug<
     };
   };
 
+  //todo?: change to useDeps(callback, deps)
+  //or deps will be not in the scope?
   if (
-    !obj.deps
+    !obj.deps //todo?: change to !obj.callback ? no, callback is already set; should extract to const isFirstTime = !obj.callback before it is set? //!ensurer._isAlreadyCalled?
     ||
     !checkIsSameItms(
       deps,

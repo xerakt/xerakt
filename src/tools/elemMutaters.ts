@@ -126,6 +126,8 @@ const mutaters/* : ReadonlyArray<
               newStyle
             )
           ) {
+
+            //todo?: remove also empty properties?
             elemStyle["removeProperty"](
               kebabFromCamel(propName)
             );
@@ -829,6 +831,7 @@ function getStyleData(
   ),
 ): StyleData {
 
+  //todo?: use removeProperty instead?
   stylePropValue = (
     checkIsEmptyStylePropValue(
       stylePropValue
