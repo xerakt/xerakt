@@ -537,7 +537,7 @@ character data descriptor token corresponds to a `CharacterData` DOM node;
 the particular type of the corresponding `CharacterData` DOM node is determined by the `tag` property of the character data descriptor token: `#text` corresponds to `Text`, `"#comment"` to `Comment`, and `"#cdata-section"` to `CDATASection`;
 
 > [!CAUTION]  
-> `"#cdata-section"` value of the `tag` property currently leads to `NotSupportedError: Failed to execute 'createCDATASection' on 'Document': This operation is not supported for HTML documents.` - so don't use it until xerakt will support other namespaces than HTML
+> if the script is executed from HTML, `"#cdata-section"` value of the `tag` property will lead to `NotSupportedError: Failed to execute 'createCDATASection' on 'Document': This operation is not supported for HTML documents.` - so don't use it if the entrypoint of your application is an HTML file (it probably is), but it will work fine if the entrypoint is an [XHTML](https://developer.mozilla.org/en-US/docs/Glossary/XHTML) file
 
 <br>
 
@@ -986,7 +986,7 @@ by default, properties of an [element descriptor token](#element-descriptor-toke
 document.body.append(
   xerakt({
     tag: "p",
-    contentEditable = true,
+    contentEditable: true,
   })
 );
 
@@ -1037,7 +1037,7 @@ document.body.append(
 </p>
 */
 
-//but if you will try to "decompile" it in the same manner as
+//but if you will try to deconstruct it in the same manner as
 //in the first example, this time you will not get the same result:
 const docFragment = document.createDocumentFragment();
 const p = document.createElement("p");
@@ -1423,8 +1423,8 @@ const renderToken1 = {
 
 //because renderToken1.isDiv === true, the outcome of rerendering SomeRender1
 //can only be an element descriptor token without a key and only
-//with "div" value of its .tag property, so collection
-//of all the possible outcome tokens of renderToken1 is interconsistent,
+//with "div" value of its .tag property, so the collection
+//of all possible outcome tokens of renderToken1 is interconsistent,
 //and you can be sure that renderToken1 is a legal top-level token:
 xerakt(renderToken1);//all is fine, no error
 ```
@@ -1527,7 +1527,7 @@ const renderToken3 = {
 //only element descriptor tokens, but .tag property will not be the same
 //for all the members, because it can be "div" and also can be "p";
 //so for N = 1 such collection will not be interconsistent,
-//therefore neither is the collection of all the possible outcome tokens
+//therefore neither is the collection of all possible outcome tokens
 //of renderToken3, and if you pass renderToken3 as an argument
 //to xerakt function, there will be an error after 5 seconds:
 xerakt(renderToken3);//TypeError: Illegal result: the argument passed to xerakt has rendered a result that corresponds to different DOM node(s) than its initial result ...
