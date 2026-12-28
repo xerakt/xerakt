@@ -105,9 +105,7 @@ const mutaters/* : ReadonlyArray<
       ) {
 
         if (
-          !(
-            typeof oldStyle === "object"
-          )
+          typeof oldStyle !== "object"
         ) {
 
           elemStyle["cssText"] = "";
@@ -128,6 +126,8 @@ const mutaters/* : ReadonlyArray<
               newStyle
             )
           ) {
+
+            //todo?: remove also empty properties?
             elemStyle["removeProperty"](
               kebabFromCamel(propName)
             );
@@ -831,6 +831,7 @@ function getStyleData(
   ),
 ): StyleData {
 
+  //todo?: use removeProperty instead?
   stylePropValue = (
     checkIsEmptyStylePropValue(
       stylePropValue

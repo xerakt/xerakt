@@ -48,8 +48,7 @@ function cleanup<
   this: Demander<TokenType>,
 ) {
 
-  this._ensurer!.cleanup();
-    //"!" because can be called only after .ensure(), thus _ensurer is already set
+  this._ensurer.cleanup();
 };
 
 function demand<
@@ -75,10 +74,9 @@ function demand<
     creationData,
   );
 
-  this._ensurer!.ensure(
+  this._ensurer.ensure(
     localUpdationData
   );
-    //"!" because _ensurer is already set in guaranteeRelevantEnsurer()
 };
 
 function guaranteeRelevantEnsurer<

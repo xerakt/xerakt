@@ -70,7 +70,7 @@ function getLcsData<Itm>(
   //a regular record (hereinafter referred to as currentRecord, to distinguish it from similar ones with which it is somehow related) has following properties:
   //currentRecord.idx0 is an index of some item in itms0 and the currentRecord.idx1 is an index of the same item in itms1
   //records are arranged into a list that is sorted by idx1: currentRecord.nextRecord is pointing to a record with the closest greater idx1 than among all records that exist at this moment
-  //currentRecord.nextSeqRecord is pointing to a record that is the next in a longest sequence with increasing indx1 and increasing idx0 among sequences that contain current record
+  //currentRecord.nextSeqRecord is pointing to a record that is the next in a longest sequence with increasing idx1 and increasing idx0 among sequences that contain current record
   //currentRecord.nextPeak is pointing to a record (the "peak") with the farthest greater idx1 that is a head of a longest sequence with increasing idx1 and increasing idx0 among all the records with greater idx1 than currentRecord.idx1 (so this sequence doesn't contain current record nor any other records with idx1 lesser than idx1 of the "peak")
   //at first, only two placeholder records exist, all found records will be inserted between them (and never deleted from the list):
 
@@ -392,7 +392,7 @@ function getRangeOfUnmatchingItms<Itm>(
       itms1[startMatchesLength]
     )
   ) {
-    startMatchesLength++
+    startMatchesLength++;
   };
 
   const lesserNonStartLength = (
@@ -425,7 +425,7 @@ function getRangeOfUnmatchingItms<Itm>(
       ]
     )
   ) {
-    endMatchesLength++
+    endMatchesLength++;
   };
 
   const beforeFirstUnmatchingIdx = (

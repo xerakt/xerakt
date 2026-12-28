@@ -138,7 +138,7 @@ function parse<
 
       const tag = token["tag"];
       const key = getKey(token);
-      const distinctors = [tag];
+      const distinctors = [tag]; //key will be added to the distinctors on .demand() stage, no need to add it here to the array
 
       if (
         checkIsString(tag)
@@ -768,7 +768,6 @@ function callRenderFn(
 
   return renderFn.call(
     undefined,
-    //@ts-ignore ts bug?: The type 'readonly unknown[]' is 'readonly' and cannot be assigned to the mutable type '[]'
     props,
     hooksObj
   );
@@ -782,7 +781,6 @@ function callRenderer(
 
   return renderer["render"].call(
     renderer,
-    //@ts-ignore ts bug?: The type 'readonly unknown[]' is 'readonly' and cannot be assigned to the mutable type '[]'
     props,
     hooksObj
   );
