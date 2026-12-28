@@ -17,5 +17,6 @@
   "license": "MPL-2.0",
   "author": "maronarius",
   "main": "src/main.ts",
-  "sideEffects": false
+  "sideEffects": false,
+  "type": "module"
 }
