@@ -114,10 +114,6 @@ function ensure<
       //looks like it is impossible to do this w/o "as"
   );
 
-  const isSomeChanged = (
-    this._isSomeChanged
-  );//need this? because now collector.ensurer.cleanup() is separated from .ensure() (thus should not affect this._isSomeChanged), so maybe not; but maybe should leave this just in case user will call setState() inside some effect's cleanup or something like that
-
   for (
     const collector
     of
@@ -126,6 +122,7 @@ function ensure<
 
     if (!collector.isRelevant) {
       collector.demander.cleanup();
+      this._isSomeChanged = true;
     };
   };
 
@@ -133,7 +130,7 @@ function ensure<
 
   this._collectors = newCollectors;
 
-  if (isSomeChanged) {
+  if (this._isSomeChanged) {
 
     return proclaimMultiResults<
       TokensType
